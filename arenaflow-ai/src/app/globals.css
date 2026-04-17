@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --color-electric-blue: #00e5ff;
+  --color-acid-green: #b2ff05;
+  --color-crimson: #ff003c;
+  --color-dark-surface: #0f172a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  @apply antialiased min-h-screen text-slate-50 relative;
+}
+
+/* Background gradient effect */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% -20%, rgba(0, 229, 255, 0.15), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 1rem;
+}
+
+.glass-panel-accent {
+  border-top: 2px solid var(--color-electric-blue);
+}
+
+.glitch-text {
+  text-shadow: 0 0 5px var(--color-electric-blue), 0 0 10px rgba(0, 229, 255, 0.5);
+}
